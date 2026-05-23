@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Network Security Checker</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 600px;
+            -ms-wrap-margin: 60px auto;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1{
+            color: #1a1a2e;
+        }
+
+        #checklist{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        label{
+            display: block;
+            margin: 12px 0;
+            font-size: 15 px;
+            cursor: pointer;
+        }
+
+        button{
+            background-color: #2e86ab;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            border-radius:8px ;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: #1a1a2e;
+        }
+        #result{
+            margin-top: 20px;
+            font-size: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <h1>Home Network Security Checker</h1>
+    <p>Answer the questions below to audit you home network security</p>
+
+    <div id="checklist">
+        <label for="">
+            <input type="checkbox" id="q1">
+            Have you changed your router's deffault password?
+        </label>
+
+        <label for="">
+            <input type="checkbox" name="" id="q2">
+            Is your WiFi password strong and unique?
+        </label>
+
+        <label for="">
+            <input type="checkbox" id="q3">
+            Do you have a separate quest network?
+        </label>
+        
+        <label for="">
+            <input type="checkbox" id="q4">
+            Is your router firmware up to date?
+        </label>
+
+        <label for="">
+            <input type="checkbox" id="q5">
+            Are you using WPA3 encryption?
+        </label>
+
+        <label for="">
+            <input type="checkbox" id="q6">
+            Is remote management turned off?
+        </label>
+
+        <label for="">
+            <input type="checkbox" id="q7">
+            Do you recognize all the devices on your network?
+        </label>
+    </div>
+
+    <button id="checkBtn">Check my Score</button>
+    <p id="result"></p>
+</body>
+
+<script>
+    document.getElementById("checkBtn").addEventListener("click", function(){
+        let score = 0;
+
+        if(document.getElementById("q1").checked) score++;
+        if(document.getElementById("q2").checked) score++;
+        if(document.getElementById("q3").checked) score++;
+        if(document.getElementById("q4").checked) score++;
+        if(document.getElementById("q5").checked) score++;
+        if(document.getElementById("q6").checked) score++;
+        if(document.getElementById("q7").checked) score++;
+
+        let verdict ="";
+        let color = "";
+        if (score <= 2) {
+            verdict = "Your network is at high risk. Immediate action required.";
+            color = "red";
+        } else if (score <= 4) {
+            verdict = "Your network has several vulnerabilities. Improvements needed.";
+            color = "orange";
+        } else if (score <= 6) {
+            verdict = "Your network is fairly secure but can be improved.";
+            color = "blue";
+        } else {
+            verdict = "Great job! Your network is well secured.";
+            color = "green";
+        }
+
+        document.getElementById("result").textContent = "Score: "+score + "/7 - "+ verdict;
+        document.getElementById("result").style.color = color;
+
+        let recommendations = [];
+
+        if (!document.getElementById("q1").checked) recommendations.push("Change your router's default password immediately.");
+        if (!document.getElementById("q2").checked) recommendations.push("Set a strong WiFi password with 12+ characters.");
+        if (!document.getElementById("q3").checked) recommendations.push("Enable a guest network for visitors.");
+        if (!document.getElementById("q4").checked) recommendations.push("Update your router firmware to the latest version.");
+        if (!document.getElementById("q5").checked) recommendations.push("Upgrade your WiFi encryption to WPA3.");
+        if (!document.getElementById("q6").checked) recommendations.push("Turn off remote management in your router settings.");
+        if (!document.getElementById("q7").checked) recommendations.push("Check your router for unrecognised connected devices.");
+
+        let recText = recommendations.length === 0 ? "No issues found. Keep it up!" : "Recommendations:\n" + recommendations.join("\n");
+        document.getElementById("result").textContent += "\n\n" + recText;
+    });
+</script>
+</html>
